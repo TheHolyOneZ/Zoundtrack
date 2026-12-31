@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Players</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  .p { position: absolute; inset: 0; visibility: hidden; }
+  .p[data-on] { visibility: visible; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+<div class="p" id="youtube"><div id="yt"></div></div>
+<div class="p" id="soundcloud"></div>
+<script>
+  "use strict";
+  const word = location.pathname.slice(1);
+  const home = window.parent;
+  let origin = null;
+  const say = (what) => origin && home.postMessage({ zt: word, ...what }, origin);
+
+  let now = null;
+  let volume = 70;
+  const show = (kind) => {
+    for (const p of document.querySelectorAll(".p")) p.toggleAttribute("data-on", p.id === kind);
+  };
+  const load = (src) =>
+    new Promise((done, failed) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = done;
+      s.onerror = () => { s.remove(); failed(new Error("offline")); };
+      document.head.append(s);
+    });
+
+  let yt = null, ytReady = null;
+  const youtube = () => ytReady ??= load("https://www.youtube.com/iframe_api").then(() =>
+    new Promise((done) => {
+      const make = () => {
+        yt = new YT.Player("yt", {
+          width: "100%", height: "100%",
+          playerVars: { playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin },
+          events: {
+            onReady: () => done(),
+            onStateChange: ({ data }) => ytState(data),
+            onError: ({ data }) => now?.kind === "youtube" && say({ id: now.id, state: "trouble", why: data === 5 ? "player" : "blocked" }),
+          },
+        });
+      };
+      if (window.YT?.Player) make(); else window.onYouTubeIframeAPIReady = make;
+    })).catch((e) => { ytReady = null; throw e; });
+  const ytState = (state) => {
+    if (now?.kind !== "youtube") return;
+    const names = { 0: "ended", 1: "playing", 2: "paused", 3: "waiting" };
+    if (names[state]) tell(names[state]);
+  };
+
+  let sc = null, scReady = null, scAt = 0, scLength = 0;
+  const soundcloud = () => scReady ??= load("https://w.soundcloud.com/player/api.js")
+    .catch((e) => { scReady = null; throw e; });
+  const scLoad = (id, play) => {
+    const address = `https://api.soundcloud.com/tracks/${id}`;
+    const look = { auto_play: play, visual: true, show_comments: false, hide_related: true, show_reposts: false, show_teaser: false };
+    if (sc) return new Promise((done) => sc.load(address, { ...look, callback: done }));
+    const frame = document.createElement("iframe");
+    frame.allow = "autoplay; encrypted-media";
+    frame.src = `https://w.soundcloud.com/player/?${new URLSearchParams({ url: address, ...look })}`;
+    document.getElementById("soundcloud").append(frame);
+    sc = SC.Widget(frame);
+    const E = SC.Widget.Events;
+    const mine = () => now?.kind === "soundcloud";
+    sc.bind(E.PLAY, () => mine() && sc.getDuration((ms) => { scLength = ms / 1000; tell("playing"); }));
+    sc.bind(E.PAUSE, () => mine() && tell("paused"));
+    sc.bind(E.FINISH, () => mine() && tell("ended"));
+    sc.bind(E.ERROR, () => mine() && say({ id: now.id, state: "trouble", why: "blocked" }));
+    sc.bind(E.PLAY_PROGRESS, (e) => { scAt = e.currentPosition / 1000; });
+    return new Promise((done) => sc.bind(E.READY, done));
+  };
+
+  const where = () =>
+    now?.kind === "youtube"
+      ? [yt?.getCurrentTime?.() ?? 0, yt?.getDuration?.() ?? 0]
+      : [scAt, scLength];
+  const tell = (state) => {
+    if (!now) return;
+    now.state = state;
+    const [at, length] = where();
+    say({ id: now.id, state, at, length });
+  };
+  setInterval(() => now?.state === "playing" && tell("playing"), 1000);
+
+  let round = 0;
+  const run = {
+    async play({ id, at = 0, play = true }) {
+      const mine = ++round;
+      const [short, name] = [id.slice(0, 2), id.slice(3)];
+      const kind = short === "yt" ? "youtube" : "soundcloud";
+      if (now && now.kind !== kind) run.silence();
+      now = { kind, id, state: "waiting" };
+      show(kind);
+      try {
+        if (kind === "youtube") {
+          await youtube();
+          if (mine !== round) return;
+          yt.setVolume(volume);
+          const video = { videoId: name, startSeconds: at };
+          if (play) yt.loadVideoById(video); else yt.cueVideoById(video);
+        } else {
+          await soundcloud();
+          if (mine !== round) return;
+          scAt = at;
+          await scLoad(name, play);
+          if (mine !== round) return;
+          sc.setVolume(volume);
+          if (at > 1) sc.seekTo(at * 1000);
+          if (play) sc.play();
+        }
+      } catch {
+        if (mine === round) say({ id, state: "trouble", why: "offline" });
+      }
+    },
+    pause() { now?.kind === "youtube" ? yt?.pauseVideo?.() : sc?.pause(); },
+    resume() { now?.kind === "youtube" ? yt?.playVideo?.() : sc?.play(); },
+    seek({ at }) {
+      if (now?.kind === "youtube") yt?.seekTo?.(at, true);
+      else { scAt = at; sc?.seekTo(at * 1000); }
+    },
+    volume({ volume: v }) { volume = v; yt?.setVolume?.(v); sc?.setVolume(v); },
+    speed({ speed }) { yt?.setPlaybackRate?.(speed); },
+    silence() { yt?.pauseVideo?.(); sc?.pause(); },
+    stop() { round++; now = null; run.silence(); show(null); },
+  };
+  addEventListener("message", ({ source, origin: from, data }) => {
+    if (source !== home || data?.zt !== word || !Object.hasOwn(run, data.do)) return;
+    origin = from;
+    run[data.do](data);
+  });
+  home.postMessage({ ztReady: word }, "*");
+</script>
+</html>

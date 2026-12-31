@@ -1,0 +1,752 @@
+.over {
+  --over-ground: 8 7 10;
+  --dark: 0.8;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.09s linear;
+}
+.over[data-open] {
+  opacity: 1;
+  transition: opacity 0.14s linear;
+}
+.over-top,
+.over-lanes,
+.over-info,
+.over-bar,
+.over-tabs,
+.over-keys {
+  transform: translateY(10px) scale(0.992);
+  transition: transform 0.09s linear;
+}
+.over[data-open] :is(.over-top, .over-lanes, .over-info, .over-bar, .over-keys, .over-tabs) {
+  transform: none;
+  transition: transform 0.24s var(--out);
+}
+
+.over-ground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(0deg, rgb(var(--over-ground) / calc(var(--dark) * 0.62)), transparent 34%),
+    linear-gradient(90deg, rgb(var(--over-ground) / calc(var(--dark) * 0.52)), transparent 62%),
+    rgb(var(--over-ground) / var(--dark));
+}
+.over[data-thin] :is(.over-top, .over-lane-name, .over-name, .over-info, .over-song, .over-keys) {
+  text-shadow:
+    0 0 2px rgb(var(--over-ground) / 0.9),
+    0 1px 10px rgb(var(--over-ground) / 0.9);
+}
+
+.over-light {
+  position: absolute;
+  top: calc(var(--ly) - 620px);
+  left: calc(var(--lx) - 760px);
+  width: 1640px;
+  height: 1240px;
+  pointer-events: none;
+}
+.over-ground::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("grain.png");
+  opacity: 0.042;
+  pointer-events: none;
+}
+.over-light i {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    closest-side,
+    var(--glow),
+    color-mix(in srgb, var(--glow) 76%, transparent) 22%,
+    color-mix(in srgb, var(--glow) 44%, transparent) 46%,
+    color-mix(in srgb, var(--glow) 18%, transparent) 69%,
+    color-mix(in srgb, var(--glow) 5%, transparent) 87%,
+    transparent
+  );
+  opacity: 0.4;
+  animation: over-light 0.5s var(--out) backwards;
+}
+@keyframes over-light {
+  from {
+    opacity: 0;
+  }
+}
+
+.over-top {
+  position: absolute;
+  top: 46px;
+  right: 72px;
+  left: var(--left);
+  display: flex;
+  align-items: baseline;
+  gap: 40px;
+}
+.over-field {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font: 520 34px / 1.3 var(--font);
+  letter-spacing: -0.018em;
+  background: none;
+  caret-color: var(--accent);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.over-field::placeholder {
+  text-indent: 5px;
+  color: rgb(255 255 255 / 0.46);
+  opacity: 1;
+}
+.over-clock {
+  flex: none;
+  color: var(--text-2);
+  font-size: 22px;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+}
+
+.over-lanes {
+  position: absolute;
+  inset: 0;
+}
+.over-lane {
+  position: absolute;
+  top: 0;
+  left: var(--left);
+  width: 0;
+  height: 0;
+  transition: opacity 0.16s linear;
+}
+.over-lane:not([data-on]) {
+  opacity: 0.5;
+}
+.over-lane:not([data-on]):hover {
+  opacity: 0.85;
+}
+.over-lane[data-gone] {
+  opacity: 0;
+  pointer-events: none;
+}
+.over-lane-name {
+  position: absolute;
+  bottom: 13px;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.over-lane-name span {
+  color: var(--text-3);
+  font-weight: 460;
+  font-variant-numeric: tabular-nums;
+}
+.over-disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--s);
+  height: var(--s);
+  text-align: left;
+  will-change: transform, opacity;
+}
+.over-disc:focus-visible {
+  outline: none;
+}
+.over-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--s);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.over-face > .cover {
+  width: 100%;
+}
+.over-lane[data-on] .over-face :is(.cover, .swap) {
+  border-radius: calc(var(--r-cover) * 1.5);
+}
+.over-lane[data-on] .over-face .cover[style*="50%"] {
+  border-radius: 50%;
+}
+.over-face .cover-four .cover,
+.over-face .cover-four {
+  border-radius: 0;
+}
+.over-face .cover-four {
+  overflow: hidden;
+  border-radius: calc(var(--r-cover) * 1.5);
+}
+.over-heart {
+  position: absolute;
+  inset: 32%;
+  z-index: 1;
+  width: 36%;
+  height: 36%;
+  padding: 9%;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--accent);
+}
+.over-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--r-cover) * 1.5);
+  background: rgb(255 255 255 / 0.1);
+  opacity: 0;
+  transition: opacity 0.14s linear;
+  pointer-events: none;
+}
+.over-lane[data-on] .over-disc:not([data-front]):hover .over-face::after {
+  opacity: 1;
+}
+.over-disc[data-front] .vinyl {
+  transform: translateX(17%);
+}
+.over-disc[data-front] .sleeve[data-playing] .vinyl {
+  transform: translateX(34%);
+}
+.over-disc:not([data-front]) .sleeve .vinyl {
+  transform: none;
+}
+.over-name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: var(--mid, 148px);
+  font-size: 14px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.over-name :is(b, span) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.over-name b {
+  font-weight: 560;
+}
+.over-name span {
+  color: var(--text-2);
+  font-size: 13px;
+}
+.over-disc[data-plays] .over-name b {
+  color: var(--accent);
+}
+
+.over-info {
+  position: absolute;
+  right: 72px;
+  left: var(--left);
+}
+.over-info h1 {
+  overflow: hidden;
+  max-width: 1180px;
+  margin: 0;
+  padding-bottom: 0.1em;
+  font-size: 44px;
+  font-weight: 640;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.over-line {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  height: 36px;
+  margin-top: 5px;
+  color: var(--text-2);
+  font-size: 18px;
+}
+.over-line > span {
+  overflow: hidden;
+  max-width: 620px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.over-line > i {
+  flex: none;
+  color: var(--accent);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.over-acts {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  margin-left: 14px;
+}
+.over-act {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 36px;
+  white-space: nowrap;
+  padding: 0 8px 0 15px;
+  color: var(--text);
+  border-radius: min(18px, calc(var(--r-cover) * 2.25));
+  font-size: 14px;
+  font-weight: 560;
+  background: rgb(255 255 255 / 0.11);
+  transition:
+    transform 0.16s var(--out),
+    background-color 0.14s;
+}
+.over-act:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+.over-act:active {
+  transform: scale(0.97);
+}
+.over-act > span {
+  display: flex;
+  gap: 3px;
+}
+.over kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  border-radius: min(6px, var(--r-cover));
+  color: var(--text-2);
+  font: 540 12px / 1 var(--font);
+  background: rgb(255 255 255 / 0.1);
+}
+.over-none {
+  position: absolute;
+  left: var(--left);
+  margin: 0;
+  color: var(--text-2);
+  font-size: 22px;
+}
+
+.over-bar {
+  position: absolute;
+  right: 72px;
+  bottom: var(--foot);
+  left: calc(var(--left) - 4px);
+  display: flex;
+  align-items: center;
+}
+.over-bar .keys {
+  margin: 0 22px 0 0;
+}
+.over-song {
+  display: grid;
+  flex: none;
+  width: 236px;
+  margin-right: 18px;
+  line-height: 1.4;
+}
+.over-song :is(b, span) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.over-song b {
+  font-size: 15px;
+  font-weight: 580;
+}
+.over-song span {
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.over-bar .line {
+  margin-right: 18px;
+}
+.over-bar .line-t {
+  font-size: 13px;
+}
+.over-like {
+  margin-right: 10px;
+}
+.over-bar .volume {
+  display: flex;
+  align-items: center;
+}
+.over-bar .volume-line {
+  position: static;
+  width: 132px;
+  height: 34px;
+  margin: 0 0 0 6px;
+  padding: 0;
+  opacity: 1;
+  visibility: visible;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.over-bar .volume-line::before,
+.over-bar .volume-line::after {
+  display: none;
+}
+.over-keys {
+  position: absolute;
+  right: 72px;
+  bottom: 22px;
+  left: var(--left);
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  color: var(--text-3);
+  font-size: 13px;
+}
+.over-keys :is(span, button) {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.over-keys span kbd:last-of-type,
+.over-back kbd {
+  margin-right: 5px;
+}
+.over-main {
+  margin-left: auto;
+}
+.over-keys button {
+  transition: color 0.14s;
+}
+.over-keys button:hover {
+  color: var(--text);
+}
+.over-words {
+  position: absolute;
+  right: 72px;
+  bottom: 148px;
+  pointer-events: none;
+}
+.over-words p {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: min(18px, calc(var(--r-cover) * 2));
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 560;
+  background: var(--accent);
+  animation: over-word 0.2s var(--out);
+}
+@keyframes over-word {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.over-tabs {
+  display: flex;
+  gap: 4px;
+}
+.over-tabs button {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: min(15px, calc(var(--r-cover) * 2));
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 30px;
+  white-space: nowrap;
+  transition:
+    color 0.14s,
+    background-color 0.14s;
+}
+.over-tabs button:hover {
+  color: var(--text);
+}
+.over-tabs button[aria-current] {
+  color: var(--text);
+  background: rgb(255 255 255 / 0.13);
+}
+.over-tabs span {
+  color: var(--text-3);
+  font-size: 13px;
+  font-weight: 460;
+  font-variant-numeric: tabular-nums;
+}
+
+.over[data-arrange="strip"] {
+  --edge: calc(var(--top) - 118px);
+}
+.over[data-arrange="strip"] .over-ground {
+  top: calc(var(--edge) - 150px);
+  background: rgb(var(--over-ground) / calc(0.42 + var(--dark) * 0.56));
+  mask: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 0.05) 24px,
+    rgb(0 0 0 / 0.17) 56px,
+    rgb(0 0 0 / 0.38) 92px,
+    rgb(0 0 0 / 0.66) 128px,
+    rgb(0 0 0 / 0.88) 160px,
+    #000 190px
+  );
+}
+.over[data-arrange="strip"] .over-light {
+  top: calc(var(--ly) - 620px - var(--edge) + 150px);
+}
+.over[data-arrange="strip"] .over-top {
+  top: calc(var(--top) - 102px);
+}
+.over[data-arrange="strip"] .over-field {
+  font-size: 27px;
+}
+.over[data-arrange="strip"] .over-clock {
+  font-size: 18px;
+}
+.over[data-arrange="strip"] .over-tabs {
+  position: absolute;
+  top: calc(var(--top) - 49px);
+  left: calc(var(--left) - 12px);
+}
+.over[data-arrange="strip"] .over-lane-name {
+  display: none;
+}
+.over[data-arrange="strip"] .over-info {
+  top: calc(var(--top) + 22px);
+  right: auto;
+  left: calc(var(--left) + 172px + 84px);
+  width: 488px;
+}
+.over[data-arrange="strip"] .over-info h1 {
+  font-size: 30px;
+}
+.over[data-arrange="strip"] .over-line {
+  flex-wrap: wrap;
+  gap: 0 12px;
+  height: auto;
+  margin-top: 1px;
+  font-size: 16px;
+}
+.over[data-arrange="strip"] .over-line > span {
+  max-width: 300px;
+}
+.over[data-arrange="strip"] .over-acts {
+  flex-basis: 100%;
+  margin: 12px 0 0 -2px;
+}
+.over[data-arrange="strip"] .over-act {
+  gap: 9px;
+  padding-left: 13px;
+  font-size: 13.5px;
+}
+
+.over-side {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 470px;
+  padding: 34px 30px 20px 34px;
+}
+.over[data-edge="right"] .over-side {
+  inset: 0 0 0 auto;
+  padding: 34px 34px 20px 30px;
+}
+.over[data-arrange="side"] .over-ground {
+  right: auto;
+  width: 720px;
+  background: rgb(var(--over-ground) / calc(0.42 + var(--dark) * 0.56));
+  --fade:
+    #000 440px, rgb(0 0 0 / 0.9) 476px, rgb(0 0 0 / 0.68) 524px, rgb(0 0 0 / 0.38) 580px,
+    rgb(0 0 0 / 0.15) 636px, transparent;
+  mask: linear-gradient(90deg, var(--fade));
+}
+.over[data-edge="right"] .over-ground {
+  right: 0;
+  left: auto;
+  mask: linear-gradient(270deg, var(--fade));
+}
+.over[data-edge="right"] .over-light {
+  right: -590px;
+  left: auto;
+}
+.over-side > * {
+  flex: none;
+}
+.over-side :is(.over-top, .over-lanes, .over-info, .over-bar, .over-keys, .over-none) {
+  position: static;
+}
+.over-side .over-top {
+  gap: 20px;
+}
+.over-side .over-field {
+  font-size: 25px;
+}
+.over-side .over-clock {
+  font-size: 17px;
+}
+.over-side .over-tabs {
+  margin: 14px 0 12px -12px;
+  overflow: hidden;
+}
+.over-side .over-tabs button {
+  padding: 0 11px;
+}
+.over-side .over-lanes {
+  flex: 1;
+  min-height: 0;
+}
+.over-side .over-none {
+  flex: 1;
+  padding-top: 20px;
+  font-size: 18px;
+}
+.over-column {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  mask: linear-gradient(transparent, #000 12px calc(100% - 26px), transparent);
+}
+.over-column > div {
+  position: relative;
+  top: 12px;
+  will-change: transform;
+}
+.over-column > div > i {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: -10px;
+  height: 64px;
+  border-radius: min(18px, calc(var(--r-cover) * 1.6));
+  background: rgb(255 255 255 / 0.12);
+  transform: translate3d(0, var(--mark), 0);
+}
+.over-row {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  height: 64px;
+  padding: 0 14px 0 0;
+  text-align: left;
+  transform: translate3d(0, var(--at), 0);
+}
+.over-row-face {
+  position: relative;
+  flex: none;
+  width: 50px;
+}
+.over-row-face .cover {
+  width: 100%;
+  border-radius: calc(var(--r-cover) * 0.8);
+}
+.over-row-face .cover-four {
+  overflow: hidden;
+}
+.over-row-face .cover-four .cover {
+  border-radius: 0;
+}
+.over-row > span:not(.over-row-face) {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+.over-row :is(b, small) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.over-row b {
+  font-size: 15.5px;
+  font-weight: 560;
+}
+.over-row small {
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.over-row em {
+  flex: none;
+  color: var(--text-3);
+  font-size: 13px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.over-row[data-plays] b {
+  color: var(--accent);
+}
+.over-row:not([data-front]):hover b {
+  color: var(--accent);
+}
+.over-side .over-info {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0 18px;
+}
+.over-side .over-info > i {
+  color: var(--accent);
+  font-size: 13.5px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.over-side .over-acts {
+  flex-wrap: wrap;
+  margin: 0;
+}
+.over-side .over-act {
+  gap: 9px;
+  height: 34px;
+  padding-left: 13px;
+  font-size: 13.5px;
+}
+.over-side .over-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px 0;
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+.over-side .over-bar .keys {
+  margin-right: 16px;
+}
+.over-side .over-song {
+  width: auto;
+  margin: 0 8px 0 0;
+}
+.over-side .over-like {
+  margin: 0;
+}
+.over-side .over-bar .line {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.over-side .over-bar .volume {
+  display: none;
+}
+.over-side .over-keys {
+  gap: 16px;
+  white-space: nowrap;
+  margin-top: 16px;
+}
+.over[data-arrange="side"] .over-words {
+  right: auto;
+  bottom: 40px;
+  left: 500px;
+}
+.over[data-edge="right"] .over-words {
+  right: 500px;
+  left: auto;
+}

@@ -1,0 +1,8 @@
+{
+  "id": "sing-along",
+  "name": "Sing along",
+  "version": "1.0.0",
+  "by": "Zoundtrack",
+  "about": "The line that is being sung, in a thin bar at the bottom of the window. A button in the player hides it.",
+  "may": ["lyrics"]
+}

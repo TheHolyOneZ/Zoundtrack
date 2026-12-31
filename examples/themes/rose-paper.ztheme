@@ -1,0 +1,12 @@
+{
+  "zoundtrack": 1,
+  "kind": "theme",
+  "id": "rose-paper",
+  "name": "Rose paper",
+  "by": "Zoundtrack",
+  "base": "gazette",
+  "colors": ["#a3174a", "#d98a9c", "#5b2a3c"],
+  "ground": "#fae6e6",
+  "corners": 0,
+  "look": "story"
+}

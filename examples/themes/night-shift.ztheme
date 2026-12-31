@@ -1,0 +1,12 @@
+{
+  "zoundtrack": 1,
+  "kind": "theme",
+  "id": "night-shift",
+  "name": "Night shift",
+  "by": "Zoundtrack",
+  "base": "terminal",
+  "colors": ["#ffb454", "#ff7a3c", "#7a3b12"],
+  "ground": "#120c06",
+  "look": "terminal",
+  "css": ".term-box { border-style: dashed }"
+}

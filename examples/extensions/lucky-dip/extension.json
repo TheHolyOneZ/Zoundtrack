@@ -1,0 +1,8 @@
+{
+  "id": "lucky-dip",
+  "name": "Lucky dip",
+  "version": "1.0.0",
+  "by": "Zoundtrack",
+  "about": "Pulls ten songs out of your likes that you have not heard for a while.",
+  "may": ["library", "control"]
+}

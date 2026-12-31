@@ -1,0 +1,9 @@
+{
+  "id": "listenbrainz",
+  "name": "ListenBrainz",
+  "version": "1.0.0",
+  "by": "Zoundtrack",
+  "about": "Writes what you hear into your ListenBrainz diary, the open one of MusicBrainz.",
+  "home": "https://listenbrainz.org",
+  "may": ["internet:api.listenbrainz.org"]
+}

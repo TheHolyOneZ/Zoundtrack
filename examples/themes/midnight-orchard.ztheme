@@ -1,0 +1,13 @@
+{
+  "zoundtrack": 1,
+  "kind": "theme",
+  "id": "midnight-orchard",
+  "name": "Midnight orchard",
+  "by": "Zoundtrack",
+  "base": "room",
+  "colors": ["#ff6fa8", "#6d5bff", "#17c3a2"],
+  "ground": "#140f24",
+  "corners": 24,
+  "font": "round",
+  "look": "bubble"
+}

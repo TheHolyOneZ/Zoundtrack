@@ -1,0 +1,107 @@
+:root {
+  color-scheme: dark;
+  --lit: 255 255 255;
+  --well: rgb(0 0 0 / 0.24);
+  --raised: #2b2930;
+  --main-hover: #fff;
+  --font: "Hanken Grotesk Variable", "Noto Sans", "Noto Sans CJK JP", sans-serif;
+  --fs-xs: 11.5px;
+  --fs-sm: 12.5px;
+  --fs-md: 13.5px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 28px;
+  --fs-hero: 46px;
+
+  --bg: #0d0c0f;
+  --text: #f4f2f5;
+  --text-2: #c2bec4;
+  --text-3: #a4a0a8;
+  --ink: #0c0b0e;
+  --bad: #ff8b7f;
+  --lift: rgb(var(--lit) / 0.065);
+  --lift-2: rgb(var(--lit) / 0.11);
+  --lift-3: rgb(var(--lit) / 0.17);
+  --line: rgb(var(--lit) / 0.08);
+
+  --r-pane: 16px;
+  --r-control: 10px;
+  --r-cover: 8px;
+  --gap: 8px;
+
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring: linear(0, 0.17 7%, 0.8 21%, 1.06 30%, 1.13 37%, 1.1 45%, 0.99 60%, 0.98 70%, 1);
+
+  --accent: var(--cover-accent, #faf9fb);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 var(--fs-md) / 1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+button {
+  cursor: default;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 99px;
+  background: rgb(var(--lit) / 0.16) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--lit) / 0.32) padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

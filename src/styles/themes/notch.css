@@ -1,0 +1,327 @@
+[data-theme="notch"] {
+  --bg: #000;
+  --ground: #000;
+  --raised: #1f1e23;
+  --text: #f5f4f6;
+  --text-2: #bdbac1;
+  --text-3: #98949d;
+  --r-pane: 20px;
+  --r-control: 12px;
+  --r-cover: 12px;
+  --slot: #000;
+  --slot-hover: #000;
+  --page: #131217;
+  --wide: "Anybody Variable", "Noto Sans", "Noto Sans CJK JP", sans-serif;
+}
+.notch-frame {
+  flex-direction: row;
+}
+.notch-left {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 76px;
+  padding-top: 18px;
+}
+.notch-left > .rail {
+  flex: 1;
+  width: 60px;
+  margin-top: 14px;
+}
+.notch-left > svg {
+  color: var(--accent);
+}
+[data-theme="notch"] .rail-i {
+  border-radius: 14px;
+}
+[data-theme="notch"] .rail-i[aria-current] {
+  color: var(--ink);
+  background: var(--accent);
+}
+.notch-right {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.notch-right > .body {
+  gap: 10px;
+  padding: 10px 10px 0 0;
+}
+.notch-pane {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--page);
+}
+.notch-pane > .top-ways {
+  position: absolute;
+  z-index: 5;
+  top: 11px;
+  left: 14px;
+}
+[data-theme="notch"] .top-ways .ibtn {
+  background: rgb(0 0 0 / 0.42);
+}
+[data-theme="notch"] .top-ways {
+  gap: 4px;
+}
+.hang {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 50%;
+  width: 290px;
+  height: 46px;
+  border-radius: 0 0 22px 22px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  padding-right: 9px;
+  transform: translateX(-50%);
+  transition: width 0.36s var(--sheet);
+}
+.hang:hover {
+  width: 322px;
+}
+.hang::before,
+.hang::after,
+.notch-corner::before,
+.notch-corner::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle at var(--from), transparent 19.5px, #000 20px);
+}
+.hang::before {
+  --from: 0 100%;
+  top: 0;
+  right: 100%;
+}
+.hang::after {
+  --from: 100% 100%;
+  top: 0;
+  left: 100%;
+}
+[data-theme="notch"] .hang .top-search {
+  position: static;
+  flex: 1;
+  width: auto;
+  height: 44px;
+  padding: 0 14px 2px 18px;
+  transform: none;
+}
+[data-theme="notch"] .top-search .kbd {
+  color: var(--text-2);
+  background: #1f1e23;
+}
+.notch-corner {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  right: 0;
+  padding: 11px 14px 9px 12px;
+  border-bottom-left-radius: 22px;
+  background: #000;
+}
+.notch-corner::before {
+  --from: 0 100%;
+  top: 10px;
+  right: 100%;
+}
+.notch-corner::after {
+  --from: 0 100%;
+  top: 100%;
+  right: 10px;
+}
+.notch-frame[data-side] .notch-corner:is(::before, ::after) {
+  display: none;
+}
+[data-theme="notch"] .side {
+  width: 316px;
+  margin-top: 42px;
+  border-radius: 24px;
+  background: var(--page);
+}
+[data-theme="notch"] .side-head {
+  padding: 14px 14px 12px;
+}
+
+[data-theme="notch"] .page-in {
+  --over: 36px;
+  padding: 66px 26px 48px 30px;
+}
+[data-theme="notch"] :is(.head, .marquee h1, .cover-head h1, .name-field, .hero) {
+  font-family: var(--wide);
+  font-stretch: 138%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+[data-theme="notch"] .head {
+  margin: 46px 0 16px;
+  font-size: 23px;
+}
+[data-theme="notch"] .head em {
+  color: var(--accent);
+}
+[data-theme="notch"] .hero {
+  font-size: 44px;
+}
+[data-theme="notch"] .marquee {
+  flex-direction: row-reverse;
+  gap: 40px;
+  min-height: 372px;
+  margin: -66px -26px 0 -30px;
+  padding: 74px 44px 26px 30px;
+}
+[data-theme="notch"] .marquee-sleeve {
+  width: min(330px, 34cqi);
+  margin: -14px 0;
+}
+[data-theme="notch"] .marquee h1 {
+  margin-top: 8px;
+}
+[data-theme="notch"] .marquee h1[data-size="l"] {
+  font-size: 62px;
+}
+[data-theme="notch"] .marquee h1[data-size="m"] {
+  font-size: 44px;
+}
+[data-theme="notch"] .marquee h1[data-size="s"] {
+  font-size: 31px;
+}
+[data-theme="notch"] .marquee-more {
+  position: static;
+  margin-left: -10px;
+}
+[data-theme="notch"] .btn[data-kind="main"],
+[data-theme="notch"] .play-dot {
+  --fill: var(--accent);
+}
+[data-theme="notch"] :is(.btn[data-kind="main"], .play-dot):hover:not(:disabled) {
+  --fill: #fff;
+}
+[data-theme="notch"] .cover-head h1[data-size="l"] {
+  font-size: 58px;
+}
+[data-theme="notch"] .cover-head h1[data-size="m"] {
+  font-size: 40px;
+}
+[data-theme="notch"] .crate-i::after {
+  background: var(--page);
+}
+[data-theme="notch"] .tabs {
+  background: #000;
+}
+[data-theme="notch"] .side-line {
+  background: #000;
+}
+[data-theme="notch"] .side-song h2 {
+  font-family: var(--wide);
+  font-size: 17px;
+  font-stretch: 132%;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+[data-theme="notch"] .side-line span {
+  font-size: 17px;
+  font-weight: 640;
+}
+
+.notch-bar {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 560px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  height: 92px;
+  padding: 0 16px 2px 4px;
+}
+.notch-song {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.notch-song .k-song > button {
+  font-size: 15px;
+}
+.notch-mid {
+  display: grid;
+  gap: 2px;
+}
+.notch-keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.notch-keys .k-main {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  color: #000;
+  background: var(--text);
+}
+.notch-keys .k-main:hover:not(:disabled) {
+  background: var(--accent);
+}
+.notch-keys .k-step {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  color: var(--text-2);
+}
+.notch-keys .k-step:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--lift-2);
+}
+.notch-mid .line {
+  margin: 0;
+}
+[data-theme="notch"] .notch-mid .slide-track {
+  height: 5px;
+  margin-top: -2.5px;
+}
+[data-theme="notch"] .notch-mid .slide-head i {
+  height: 15px;
+  margin-top: -7.5px;
+}
+.notch-tools {
+  display: flex;
+  justify-content: flex-end;
+}
+@container (max-width: 860px) {
+  [data-theme="notch"] .marquee {
+    gap: 20px;
+    min-height: 300px;
+    padding-right: 30px;
+  }
+  [data-theme="notch"] .marquee-sleeve {
+    width: 230px;
+  }
+  [data-theme="notch"] .marquee h1[data-size="l"] {
+    font-size: 42px;
+  }
+  [data-theme="notch"] .marquee h1[data-size="m"] {
+    font-size: 31px;
+  }
+  [data-theme="notch"] .marquee h1[data-size="s"] {
+    font-size: 23px;
+  }
+}
+@media (max-width: 1100px) {
+  .notch-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 340px) auto;
+    gap: 14px;
+  }
+  .notch-tools > :is([data-tool="shuffle"], [data-tool="repeat"]) {
+    display: none;
+  }
+}

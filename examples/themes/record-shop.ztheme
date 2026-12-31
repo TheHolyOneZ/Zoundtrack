@@ -1,0 +1,29 @@
+{
+  "zoundtrack": 1,
+  "kind": "theme",
+  "id": "record-shop",
+  "name": "Record shop",
+  "by": "Zoundtrack",
+  "base": "print",
+  "corners": 6,
+  "layout": { "home": [{ "id": "stage", "off": true }, "crate", "playlists", "fresh", "lately"] },
+  "frame": {
+    "columns": "minmax(290px,30%) 1fr",
+    "rows": "58px 1fr 96px",
+    "areas": ["sign top", "shelf page", "till till"],
+    "gap": 10,
+    "pad": 10,
+    "boxes": {
+      "sign": { "parts": ["mark", "text:Record shop"], "look": "color", "align": "center" },
+      "top": { "parts": ["places", "gap", "search", "hub", "window"], "pad": 6 },
+      "shelf": { "parts": ["art", "title", "line", "names"], "way": "column", "look": "pane", "pad": 22, "gap": 14 },
+      "page": { "parts": ["page"], "look": "pane", "pad": 0 },
+      "till": { "parts": ["keys", "timeline", "like", "tools"], "look": "color", "pad": 16, "gap": 18 }
+    },
+    "small": {
+      "columns": "1fr",
+      "rows": "56px 1fr 84px",
+      "areas": ["top", "page", "till"]
+    }
+  }
+}

@@ -1,0 +1,216 @@
+[data-flat] {
+  --ground: #0b0b0d;
+  --pane: var(--raised);
+  --card: var(--lift);
+  --edge: 0 18px 44px -12px rgb(0 0 0 / 0.75), 0 0 0 1px var(--line);
+  --r-btn: 99px;
+  --r-line: var(--r-control);
+  --halo: transparent;
+}
+[data-flat] .window {
+  background: var(--ground);
+}
+[data-flat] :is(.rim, .glass, .glass-live)::before,
+[data-flat] :is(.lit, .cover)::after,
+[data-flat] :is(.page-glow, .marquee-light, .wall, .head-light) {
+  display: none;
+}
+[data-flat] .glass {
+  border-radius: 0;
+  background: none;
+}
+[data-flat] .glass-live {
+  border-radius: var(--r-pane);
+  background: var(--pane);
+  box-shadow: var(--edge);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-flat] .body {
+  gap: 0;
+  padding: 0;
+}
+[data-flat] .page {
+  -webkit-mask: none;
+  mask: none;
+}
+[data-flat] .page-in {
+  padding-bottom: 48px;
+}
+[data-flat] .tray {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+:is([data-flat], [data-corners])
+  :is(.btn, .tabs, .tabs button, .tabs-piece, .chip, .top-search, .sticky, .toast, .loudness) {
+  border-radius: var(--r-btn);
+}
+:is([data-flat], [data-corners])
+  :is(.menu, .search, .eq, .ask, .bulk, .dragged-word, .tile, .memory, .setup-pane) {
+  border-radius: var(--r-pane);
+}
+:is([data-flat], [data-corners])
+  :is(
+    .menu-item,
+    .ask-field,
+    .folder-head,
+    .toast button,
+    .tip,
+    .hit,
+    .next,
+    .queue-i,
+    .side-line,
+    .kbd,
+    .song,
+    .songs-head,
+    .songs-mark,
+    .songs-by,
+    .card-new
+  ) {
+  border-radius: var(--r-control);
+}
+:is([data-flat], [data-corners])
+  :is(
+    .cover,
+    .tray .cover,
+    .card .cover,
+    .card-open,
+    .swap,
+    .crate-open,
+    .crate-i .cover,
+    .heart-tile
+  ):not([data-person] .cover, [data-round] .cover, .vinyl-label .cover) {
+  border-radius: var(--r-cover);
+}
+:is([data-flat], [data-corners]) .card-new > span {
+  border-radius: var(--r-cover);
+}
+:is([data-flat], [data-corners])
+  :is(.next, .hit, .memory, .rail-list, .keep, .songs[data-roomy], .songs)
+  .cover:not([data-person] .cover, [data-round] .cover) {
+  border-radius: min(var(--r-cover), var(--r-small, 7px));
+}
+:is([data-flat], [data-corners]) .crate-i::after {
+  border-radius: var(--r-cover);
+}
+:is([data-flat], [data-corners]) .songs[data-roomy] .song {
+  border-radius: var(--r-control);
+}
+[data-flat] .cover {
+  background: var(--lift);
+}
+[data-flat] .cover-none {
+  background: var(--lift-2);
+}
+[data-flat] .swap {
+  background: var(--under, var(--ground));
+}
+[data-flat] :is(.marquee h1, .cover-head h1) {
+  padding-bottom: 0;
+  line-height: 1.1;
+}
+@container (max-width: 700px) {
+  [data-flat] .cover-head .head-field {
+    width: 136px;
+  }
+}
+[data-flat] .crate-i::after {
+  background: var(--ground);
+}
+[data-flat] .crate-i .cover {
+  background: var(--pane);
+}
+[data-flat] :is(.marquee-when, .stage-line:hover) {
+  color: var(--text);
+}
+[data-flat] :is(.marquee-when span, .stage-line) {
+  color: var(--text-2);
+}
+[data-flat] .tabs {
+  box-shadow: none;
+}
+[data-flat] .tabs-piece {
+  box-shadow: none;
+}
+[data-flat] .slide-head i {
+  box-shadow: none;
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.head em {
+  color: inherit;
+  font-style: normal;
+}
+.places {
+  display: flex;
+  min-width: 0;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.places::-webkit-scrollbar {
+  display: none;
+}
+.places button {
+  flex: none;
+}
+.places button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+.k-main,
+.k-step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    transform 0.16s var(--out);
+}
+.k-main:active:not(:disabled),
+.k-step:active:not(:disabled) {
+  transform: scale(0.93);
+}
+.k-main:disabled,
+.k-step:disabled {
+  opacity: 0.4;
+}
+.k-song {
+  display: grid;
+  min-width: 0;
+}
+.k-song > * {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-song > button {
+  justify-self: start;
+  max-width: 100%;
+  font-weight: 600;
+}
+.k-song > span {
+  color: var(--text-2);
+}
+.dots {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.ascii {
+  margin: 0;
+  font-family: "JetBrains Mono Variable", "Noto Sans Mono", monospace;
+  line-height: 1.05;
+  white-space: pre;
+}

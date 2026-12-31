@@ -1,0 +1,114 @@
+.glass,
+.glass-live {
+  position: relative;
+  border-radius: var(--r-pane);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.012) 120px),
+    rgb(20 18 23 / 0.5);
+}
+.glass-live {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03) 60%),
+    rgb(28 26 32 / 0.62);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow:
+    0 20px 50px -14px rgb(0 0 0 / 0.7),
+    0 4px 14px -4px rgb(0 0 0 / 0.4);
+}
+.glass-deep {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 90px), rgb(14 13 16 / 0.6);
+}
+
+.glass::before,
+.glass-live::before,
+.rim::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    165deg,
+    rgb(255 255 255 / 0.3),
+    rgb(255 255 255 / 0.09) 28%,
+    rgb(255 255 255 / 0.045) 60%,
+    rgb(255 255 255 / 0.13)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.glass-deep::before {
+  background: linear-gradient(
+    170deg,
+    rgb(255 255 255 / 0.16),
+    rgb(255 255 255 / 0.05) 30%,
+    rgb(255 255 255 / 0.04)
+  );
+}
+
+[data-glass="solid"] .glass {
+  background: #19171c;
+}
+[data-glass="solid"] .glass-deep {
+  background: #121114;
+}
+[data-glass="solid"] .glass-live {
+  background: #242228;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.room {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+.room-light {
+  position: absolute;
+  inset: 0;
+  opacity: var(--strength);
+  background:
+    radial-gradient(ellipse 62% 82% at 60% -12% in oklab, var(--l1), transparent),
+    radial-gradient(ellipse 52% 78% at -6% 104% in oklab, var(--l2), transparent),
+    radial-gradient(ellipse 54% 70% at 106% 92% in oklab, var(--l3), transparent);
+}
+.room-light[data-new] {
+  animation: light-up 1.4s var(--out) both;
+}
+@keyframes light-up {
+  from {
+    opacity: 0;
+  }
+}
+.room-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background: url("./grain.png") 0 0 / 160px;
+}
+
+.lit {
+  --glow: rgb(96 96 106);
+}
+.lit::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 85% 120% at 100% 0% in oklab, var(--glow), transparent 78%);
+  opacity: 0.62;
+  pointer-events: none;
+}

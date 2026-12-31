@@ -1,0 +1,8 @@
+{
+  "id": "your-year",
+  "name": "Your year",
+  "version": "1.0.0",
+  "by": "Zoundtrack",
+  "about": "A page with everything you listened to, and your song of the week on home. Shows how pages and parts of home are made.",
+  "may": ["library", "control"]
+}

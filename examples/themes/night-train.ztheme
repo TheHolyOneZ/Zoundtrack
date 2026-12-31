@@ -1,0 +1,26 @@
+{
+  "zoundtrack": 1,
+  "kind": "theme",
+  "id": "night-train",
+  "name": "Night train",
+  "by": "Zoundtrack",
+  "base": "cinema",
+  "colors": ["#7fb4ff", "#3f5fd0", "#ffb36b"],
+  "font": "tall",
+  "look": "movie",
+  "layout": { "home": [{ "id": "stage", "off": true }, "lately", "crate"], "side": "left" },
+  "frame": {
+    "columns": "1fr 340px",
+    "rows": "50px 1fr auto 92px",
+    "areas": ["top top", "now page", "now page", "bar bar"],
+    "gap": 0,
+    "pad": 0,
+    "boxes": {
+      "top": { "parts": ["ways", "date", "gap", "clock", "gap", "search", "hub", "window"], "pad": 8 },
+      "now": { "parts": ["gap", "title", "line", "dots", "gap"], "way": "column", "align": "center", "gap": 20, "pad": 30 },
+      "page": { "parts": ["places", "page"], "way": "column", "look": "pane", "pad": 10, "gap": 6 },
+      "bar": { "parts": ["cover", "keys", "timeline", "spectrum", "tools"], "look": "solid", "gap": 18, "pad": 12 }
+    }
+  },
+  "overlay": { "arrange": "strip", "dark": 85, "accent": "#ffb36b", "ground": "#0a1020", "hints": false }
+}

@@ -1,0 +1,33 @@
+[package]
+name = "zt-engine"
+description = "Zoundtrack's library process: Spotify login, playlists and liked songs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "zt-engine"
+path = "src/main.rs"
+
+[build-dependencies]
+static_vcruntime = "3"
+
+[dependencies]
+librespot-core = { version = "0.8.0", default-features = false, features = ["rustls-tls-webpki-roots"] }
+librespot-oauth = { version = "0.8.0", default-features = false, features = ["rustls-tls-webpki-roots"] }
+librespot-metadata = { version = "0.8.0", default-features = false }
+librespot-protocol = { version = "0.8.0", default-features = false }
+anyhow = "1"
+http = "1"
+log = "0.4"
+prost = "0.14"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+protobuf = "3.7"
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "rt-multi-thread", "sync", "time"] }

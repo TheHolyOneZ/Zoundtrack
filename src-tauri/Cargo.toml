@@ -1,0 +1,51 @@
+[package]
+name = "zoundtrack"
+description = "An unofficial music player for Spotify, YouTube Music, SoundCloud and your own files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "zoundtrack_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+keyring = "4.2.0"
+log = "0.4"
+notify = "8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+souvlaki = { version = "0.9.3", default-features = false, features = ["use_zbus"] }
+tauri = { version = "2", features = ["macos-private-api", "tray-icon"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+tokio = { version = "1", features = ["fs", "io-util", "net", "process", "sync", "time"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+zip = { version = "5", default-features = false, features = ["deflate"] }
+zt-finder = { path = "../crates/zt-finder" }
+zt-files = { path = "../crates/zt-files" }
+zt-lyrics = { path = "../crates/zt-lyrics" }
+zt-soloist = { path = "../crates/zt-soloist" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+gdkx11 = "0.19"
+ashpd = { version = "0.14", default-features = false, features = ["global_shortcuts", "tokio"] }
+futures-util = { version = "0.3", default-features = false }

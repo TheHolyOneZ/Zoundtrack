@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { onSlow } from "@/lib/clock";
 import { grab, type Load, useTake } from "@/lib/drag";
 import { count, date, time } from "@/lib/format";
 import type { By, Sorting } from "@/lib/order";
@@ -22,6 +23,7 @@ import {
   setSelected,
   useSelected,
 } from "@/lib/select";
+import { calm } from "@/lib/stick";
 import type { Song } from "@/lib/types";
 import { useUi } from "@/lib/ui";
 import { Artists, Link } from "./Artists";
@@ -33,9 +35,22 @@ import { type MenuEntry, RightClick } from "./ui";
 const HEIGHT = { roomy: 56, dense: 34 };
 export type Columns = "album" | "list" | "short" | "artist";
 
+const BEATS = [0.9, 0.65, 0.78];
 function Bars() {
+  const box = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (calm()) return;
+    let at = 0;
+    return onSlow((seconds) => {
+      at += seconds;
+      for (const [i, bar] of [...(box.current?.children ?? [])].entries()) {
+        const tall = 0.625 - 0.375 * Math.cos((at / BEATS[i] + i * 0.6) * Math.PI);
+        (bar as HTMLElement).style.transform = `scaleY(${tall.toFixed(2)})`;
+      }
+    });
+  }, []);
   return (
-    <span className="bars" aria-hidden="true">
+    <span ref={box} className="bars" aria-hidden="true">
       <i />
       <i />
       <i />

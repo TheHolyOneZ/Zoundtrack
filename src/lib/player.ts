@@ -615,7 +615,7 @@ export const current = (): Song | undefined => {
 };
 export const useCurrent = () => usePlayer((s): Song | undefined => s.queue.songs[s.queue.at]);
 
-const pace = () => {
+export const pace = () => {
   const { speed } = useUi.getState();
   return speed !== 1 && speaks() !== "spotify" && !demoMode ? speed : 1;
 };

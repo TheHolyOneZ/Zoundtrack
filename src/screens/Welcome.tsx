@@ -6,6 +6,7 @@ import { Disc, type Track, type View } from "@/components/welcome/Disc";
 import { type Way, WayTo } from "@/components/welcome/parts";
 import {
   ByLink,
+  DiscordStep,
   End,
   Files,
   Games,
@@ -46,6 +47,7 @@ const VIEWS: Record<StepId, View> = {
   links: { x: 1, y: -0.24, radius: 1.86, tilt: 48, roll: -34 },
   look: { x: 1.02, y: 0, radius: 1, tilt: 22, roll: -12 },
   games: { x: 0.8, y: -0.34, radius: 1.26, tilt: 63, roll: 15 },
+  discord: { x: 0.96, y: -0.08, radius: 1.44, tilt: 54, roll: 24 },
   stay: { x: 0.88, y: 0.26, radius: 1.34, tilt: 46, roll: -24 },
   end: { x: 0.55, y: 0, radius: 0.74, tilt: 0, roll: 0 },
 };
@@ -54,6 +56,7 @@ const NAMES: Partial<Record<StepId, string>> = {
   what: "Music",
   look: "Look",
   games: "Games",
+  discord: "Discord",
   stay: "Start",
   end: "Ready",
 };
@@ -285,6 +288,8 @@ function StepNow({
       return <LookStep />;
     case "games":
       return <Games />;
+    case "discord":
+      return <DiscordStep />;
     case "stay":
       return <Stay />;
     case "end":

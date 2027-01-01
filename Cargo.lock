@@ -7775,7 +7775,7 @@ dependencies = [
 
 [[package]]
 name = "zoundtrack"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ashpd",
  "base64 0.22.1",
@@ -7825,7 +7825,7 @@ dependencies = [
 
 [[package]]
 name = "zt-engine"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "futures-util",
@@ -7846,7 +7846,7 @@ dependencies = [
 
 [[package]]
 name = "zt-files"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ebur128",
  "lofty",
@@ -7863,7 +7863,7 @@ dependencies = [
 
 [[package]]
 name = "zt-finder"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "reqwest 0.12.28",
  "serde",
@@ -7875,7 +7875,7 @@ dependencies = [
 
 [[package]]
 name = "zt-lyrics"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "reqwest 0.12.28",
  "serde",
@@ -7884,7 +7884,7 @@ dependencies = [
 
 [[package]]
 name = "zt-soloist"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "futures-util",

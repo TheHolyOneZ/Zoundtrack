@@ -35,6 +35,7 @@ export function WebStage() {
     if (!el || !on) return;
     let last = "";
     const place = () => {
+      if (document.hidden) return;
       const r = slot();
       el.toggleAttribute("data-free", !r);
       const [w, h] = r ? [r.width, r.height] : [W, H];
@@ -57,11 +58,13 @@ export function WebStage() {
     };
     frame = requestAnimationFrame(follow);
     const timer = setInterval(place, 400);
+    document.addEventListener("visibilitychange", place);
     window.addEventListener("resize", place);
     window.addEventListener("scroll", place, true);
     return () => {
       cancelAnimationFrame(frame);
       clearInterval(timer);
+      document.removeEventListener("visibilitychange", place);
       window.removeEventListener("resize", place);
       window.removeEventListener("scroll", place, true);
     };

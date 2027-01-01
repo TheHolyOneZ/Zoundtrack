@@ -209,6 +209,7 @@ export function Spotify({ now, set }: { now: Welcome; set: Set }) {
   const inside = known && hasLibrary(is);
   const { next, back } = useWay();
   const said = useInside();
+  const possible = useSound((s) => s.state.phase.is !== "impossible");
   if (now.premium === undefined && !inside)
     return (
       <>
@@ -285,13 +286,15 @@ export function Spotify({ now, set }: { now: Welcome; set: Set }) {
             next(true);
           }}
         />
-        <Choice
-          name="Spotify itself"
-          about="The best quality. Needs Spotify's small player, a free key and your phone once"
-          color={pickOf("spotify").color}
-          on={false}
-          onPick={() => set({ voice: "spotify" })}
-        />
+        {possible && (
+          <Choice
+            name="Spotify itself"
+            about="The best quality. Needs Spotify's small player, a free key and your phone once"
+            color={pickOf("spotify").color}
+            on={false}
+            onPick={() => set({ voice: "spotify" })}
+          />
+        )}
       </div>
       <p className="welcome-small">
         YouTube and SoundCloud do not want their players inside of an app like this one. Choosing
@@ -535,6 +538,32 @@ export function Games() {
   );
 }
 
+export function DiscordStep() {
+  const { next } = useWay();
+  const on = useUi((s) => s.discord);
+  const answer = (discord: boolean) => {
+    useUi.setState({ discord });
+    next();
+  };
+  return (
+    <>
+      <Title>Show your music on Discord?</Title>
+      <p className="welcome-lead">
+        Friends see the song, its cover and how far it is, wherever it plays from. It works by
+        itself while Discord is open on this computer.
+      </p>
+      <Foot>
+        <Go onClick={() => answer(true)}>{on ? "Keep showing it" : "Yes, show it"}</Go>
+        <Quiet onClick={() => answer(false)}>No, keep it to myself</Quiet>
+      </Foot>
+      <p className="welcome-small">
+        Is Spotify connected to your Discord? Then it can show up there too. Switch its status off
+        in Discord, under Connections.
+      </p>
+    </>
+  );
+}
+
 export function Stay() {
   const { next } = useWay();
   const { stay: stays, welcome, set } = useUi();
@@ -592,6 +621,7 @@ export function End({ now, onEnter }: { now: Welcome; onEnter: () => void }) {
   const { people, songs, lists } = useOwn();
   const theme = useUi((s) => (s.own ? s.own.name : themeOf(s.theme).name));
   const overlay = useUi((s) => s.overlay);
+  const discord = useUi((s) => s.discord);
   const tray = useSystem((s) => s.tray);
   const stays = useUi((s) => s.stay) && tray !== false;
   const [starts, setStarts] = useState(false);
@@ -649,6 +679,13 @@ export function End({ now, onEnter }: { now: Welcome; onEnter: () => void }) {
             {stays ? ", and stays in the tray" : ""}
           </span>
         </li>
+        {discord && (
+          <li data-done="">
+            <CheckIcon size={13} weight="bold" />
+            <b>Discord</b>
+            <span>Friends see what you listen to</span>
+          </li>
+        )}
       </ul>
       <Foot>
         <Go onClick={onEnter}>Walk in</Go>

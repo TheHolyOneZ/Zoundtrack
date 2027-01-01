@@ -18,6 +18,11 @@ export const windowKeys = {
   close: () => win()?.close(),
 };
 
+export function onFocus(tell: (focused: boolean) => void) {
+  const stop = win()?.onFocusChanged(({ payload }) => tell(payload));
+  return () => void stop?.then((f) => f());
+}
+
 const MINI = new LogicalSize(320, 396);
 let before: { size: LogicalSize; maximized: boolean } | null = null;
 

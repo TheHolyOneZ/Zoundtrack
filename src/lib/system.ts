@@ -3,7 +3,8 @@ import { listen } from "@tauri-apps/api/event";
 import { create } from "zustand";
 import { demoMode } from "./flags";
 import { names } from "./names";
-import { current, position, usePlayer } from "./player";
+import { current, pace, position, usePlayer } from "./player";
+import { linkOf } from "./sources";
 import { toast, useUi } from "./ui";
 import { inApp } from "./window";
 
@@ -46,10 +47,13 @@ function tell() {
       artist: names(song.artists),
       album: song.album.title,
       cover: cover?.startsWith("https://") ? cover : null,
+      link: linkOf(song),
       seconds: song.seconds,
       playing,
       at: position(),
+      speed: pace(),
     },
+    discord: useUi.getState().discord,
   }).catch(() => {});
 }
 
@@ -71,6 +75,25 @@ export async function stay(on: boolean, patient = false) {
   const kept = await invoke<boolean>("system_stay", { on, patient }).catch(() => false);
   if (on) useSystem.setState({ tray: kept });
   return kept;
+}
+
+export interface Light {
+  on: boolean;
+  now: boolean;
+}
+export async function light(on?: boolean): Promise<Light | null> {
+  if (!inApp) return null;
+  try {
+    return await invoke<Light>("system_light", { on });
+  } catch {
+    if (on !== undefined) toast("This could not be saved.");
+    return null;
+  }
+}
+
+export function startAgain() {
+  window.dispatchEvent(new Event("pagehide"));
+  setTimeout(() => invoke("system_again").catch(() => {}), 60);
 }
 
 export function quit() {
@@ -132,6 +155,9 @@ export function joinSystem() {
     clearTimeout(timer);
     timer = window.setTimeout(tell, 60);
   });
+  const friends = useUi.subscribe((ui, old) => {
+    if (ui.discord !== old.discord) tell();
+  });
   const wishes = listen<Wish>("wish", (e) => fulfil(e.payload));
   const hides = listen("window-hidden", sayWhere);
   void begin();
@@ -139,6 +165,7 @@ export function joinSystem() {
   return () => {
     clearTimeout(timer);
     stop();
+    friends();
     wishes.then((off) => off());
     hides.then((off) => off());
   };

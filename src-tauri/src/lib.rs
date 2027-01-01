@@ -2,6 +2,7 @@ mod addons;
 mod covers;
 #[cfg(target_os = "linux")]
 mod desktop;
+mod discord;
 mod finder;
 mod folders;
 mod helper;
@@ -37,6 +38,8 @@ pub(crate) fn trial() -> bool {
 }
 
 pub fn run() {
+    #[cfg(target_os = "linux")]
+    desktop::prepare();
     match std::env::args().nth(1).as_deref() {
         Some(words::ARGUMENT) => return words::run(context()),
         Some(overlay::ARGUMENT) => return overlay::run(context()),
@@ -68,6 +71,8 @@ pub fn run() {
             system::system_show,
             system::system_tray,
             system::system_quit,
+            system::system_light,
+            system::system_again,
             system::start_hidden,
             history::history_read,
             history::history_add,
@@ -175,6 +180,7 @@ pub fn run() {
     })
     .setup(|app| {
         app.manage(system::System::default());
+        app.manage(discord::Discord::start());
         app.manage(words::Words::default());
         app.manage(overlay::Overlay::default());
         app.manage(hotkey::Hotkey::default());
@@ -214,6 +220,7 @@ pub fn run() {
             words::words_close(app.state());
             overlay::overlay_end(app.state());
             tauri::async_runtime::block_on(app.state::<sound::Sound>().stop());
+            system::leave(app);
         }
     });
 }

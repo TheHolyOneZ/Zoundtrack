@@ -207,6 +207,7 @@
 .set-two {
   display: flex;
   gap: 8px;
+  align-items: center;
 }
 .window:has(.search-room) .toasts {
   top: auto;

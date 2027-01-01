@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
-import { onSlow } from "@/lib/clock";
+import { onQuick, onSlow } from "@/lib/clock";
 import { reshape, toLab, toRgb, warm } from "@/lib/palette";
 import { picture } from "@/lib/picture";
 import { usePlayer } from "@/lib/player";
+import { isResting } from "@/lib/rest";
 import { watchSpectrum } from "@/lib/spectrum";
 
 const PICTURE = `precision highp float;
@@ -140,8 +141,9 @@ export function Liquid({
         if (!shown) put(0, picture);
         else put(0, shown);
         put(1, picture);
-        fading = shown ? 1 : 0;
-        mix = shown ? 0 : 1;
+        const fades = shown && !isResting();
+        fading = fades ? 1 : 0;
+        mix = fades ? 0 : 1;
         shown = picture;
         draw();
       });
@@ -173,7 +175,7 @@ export function Liquid({
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let speed = 1;
     const go = (step: number) => {
-      if (document.hidden || !shown) return;
+      if (!shown) return;
       const wanted = still ? 0 : usePlayer.getState().playing ? 1 : 0;
       speed += (wanted - speed) * Math.min(1, step * 1.2);
       if (speed < 0.01 && !fading) return;
@@ -184,19 +186,9 @@ export function Liquid({
       }
       draw();
     };
-    let last = performance.now();
-    const timer = slow
-      ? 0
-      : window.setInterval(() => {
-          const now = performance.now();
-          const step = Math.min(0.1, (now - last) / 1000);
-          last = now;
-          go(step);
-        }, 1000 / 30);
-    const quiet = slow ? onSlow(go) : null;
+    const quiet = slow ? onSlow(go) : onQuick(go);
     return () => {
-      clearInterval(timer);
-      quiet?.();
+      quiet();
       deaf?.();
       watch.disconnect();
       ask++;

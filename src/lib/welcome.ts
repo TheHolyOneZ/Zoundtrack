@@ -1,7 +1,7 @@
 import type { Place } from "./ui";
 
 export type PickId = "spotify" | "youtube" | "soundcloud" | "files" | "links";
-export type StepId = "hello" | "what" | PickId | "look" | "games" | "stay" | "end";
+export type StepId = "hello" | "what" | PickId | "look" | "games" | "discord" | "stay" | "end";
 export type Voice = "spotify" | "web";
 
 export interface Welcome {
@@ -50,6 +50,7 @@ export function stepsOf(picks: PickId[], games: boolean): StepId[] {
     ...chosen,
     "look",
     ...(games ? (["games"] as const) : []),
+    "discord",
     "stay",
     "end",
   ];

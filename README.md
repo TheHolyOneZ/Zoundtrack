@@ -38,6 +38,7 @@ Zoundtrack is a desktop app of its own. There is no Spotify app running undernea
 - Twelve looks, and each one is a different app.
 - Lyrics that follow the song, over the whole window or floating on your desktop.
 - An overlay for games: one key brings up your music, the same key brings you back (Windows and Linux).
+- Your music on Discord, if you want that: song, cover and progress, wherever it plays from.
 - A small player, a ten band equalizer, and a page about what you listened to that never leaves your computer.
 
 **Yours to change**
@@ -68,7 +69,8 @@ Get it from **[zsync.eu/zoundtrack](https://zsync.eu/zoundtrack/#download)** or 
 | Any Linux | `.AppImage` |
 | Debian, Ubuntu, Mint | `.deb` |
 | Fedora, openSUSE | `.rpm` |
-| macOS 13 and later, Apple chips | `.dmg` |
+| macOS 13 and later, Apple chips | `aarch64.dmg` |
+| macOS 13 and later, Intel | `x64.dmg` |
 
 > [!NOTE]
 > Windows shows a blue "Windows protected your PC" window, because I don't have a paid certificate to sign the files with. Click **More info**, then **Run anyway**. On a Mac, open **System Settings, Privacy & Security** and press **Open Anyway**. If you want to be sure the file is fine, compare it with `SHA256SUMS.txt`.
@@ -166,6 +168,8 @@ They can add panels, pages, buttons, parts of home, bars at the edge of the wind
 No account with me, no statistics, no crash reports. Your login lies in the password store of your system. What you listened to stays on your computer.
 
 These get asked, because it doesn't work without them: Spotify, YouTube and SoundCloud for what you use there, [LRCLIB](https://lrclib.net) for lyrics (title, artist, album and length of a song), and Deezer for covers of songs that came in without one. Extensions only reach addresses you allowed.
+
+Discord only hears about your music if you switch that on. Then the Discord app on your computer gets the song that plays: title, artist, album, cover, link and how far it is, and shows it to others.
 
 ## Build it yourself
 

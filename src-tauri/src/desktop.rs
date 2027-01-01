@@ -15,6 +15,72 @@ fn program() -> Option<PathBuf> {
     std::env::var_os("APPIMAGE").map(PathBuf::from).or_else(|| std::env::current_exe().ok())
 }
 
+const DRAWING: &str = "WEBKIT_SKIA_ENABLE_CPU_RENDERING";
+const OURS: &str = "ZOUNDTRACK_LIGHT";
+const AFTER: &str = "ZOUNDTRACK_AFTER";
+
+fn light_file() -> Option<PathBuf> {
+    Some(home("XDG_DATA_HOME", ".local/share")?.join(APP).join("less-video-memory"))
+}
+
+fn turn(wanted: bool, set: bool, ours: bool) -> Option<bool> {
+    match (wanted, set, ours) {
+        (true, false, _) => Some(true),
+        (false, true, true) => Some(false),
+        _ => None,
+    }
+}
+
+pub fn prepare() {
+    use std::{os::unix::process::CommandExt, time::Duration};
+    let before = std::env::var(AFTER).ok().and_then(|p| p.parse::<u32>().ok());
+    if let Some(before) = before {
+        let before = PathBuf::from(format!("/proc/{before}"));
+        for _ in 0..200 {
+            if !before.exists() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(25));
+        }
+    }
+    let wanted = light_file().is_some_and(|f| f.exists());
+    let set = std::env::var_os(DRAWING).is_some();
+    let turn = turn(wanted, set, std::env::var_os(OURS).is_some());
+    if turn.is_none() && before.is_none() {
+        return;
+    }
+    let Ok(program) = std::env::current_exe() else { return };
+    let mut all = std::env::args_os();
+    let name = all.next().unwrap_or_else(|| program.clone().into());
+    let mut next = std::process::Command::new(program);
+    next.arg0(name).args(all).env_remove(AFTER);
+    match turn {
+        Some(true) => next.env(DRAWING, "1").env(OURS, "1"),
+        Some(false) => next.env_remove(DRAWING).env_remove(OURS),
+        None => &mut next,
+    };
+    let failed = next.exec();
+    log::warn!("Zoundtrack goes on as it was started: {failed}");
+}
+
+pub fn light(on: Option<bool>) -> io::Result<(bool, bool)> {
+    let file = light_file().ok_or(io::ErrorKind::NotFound)?;
+    match on {
+        Some(true) => {
+            fs::create_dir_all(file.parent().ok_or(io::ErrorKind::NotFound)?)?;
+            fs::write(&file, "")?;
+        }
+        Some(false) if file.exists() => fs::remove_file(&file)?,
+        _ => {}
+    }
+    Ok((file.exists(), std::env::var(DRAWING).is_ok_and(|v| v != "0")))
+}
+
+pub fn start_again() {
+    let Some(program) = program() else { return };
+    let _ = std::process::Command::new(program).env(AFTER, std::process::id().to_string()).spawn();
+}
+
 fn quoted(path: &str) -> String {
     let mut out = String::from("\"");
     for c in path.chars() {

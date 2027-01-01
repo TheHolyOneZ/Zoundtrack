@@ -23,20 +23,25 @@ function run(command, args, quiet = false) {
   }
 }
 
+const aim = more.includes("--target") ? more[more.indexOf("--target") + 1] : null;
 const release = how === "build" && !more.includes("--debug");
-run("cargo", ["build", "-p", "zt-engine", "--bin", "zt-engine", ...(release ? ["--release"] : [])]);
+run("cargo", [
+  ...["build", "-p", "zt-engine", "--bin", "zt-engine"],
+  ...(release ? ["--release"] : []),
+  ...(aim ? ["--target", aim] : []),
+]);
 if (how === "dev") {
   run("pnpm", ["exec", "tauri", "dev", ...more]);
 } else {
   const { target_directory: target } = JSON.parse(
     run("cargo", ["metadata", "--no-deps", "--format-version", "1"], true),
   );
-  const triple = /host: (.+)/.exec(run("rustc", ["-vV"], true))[1].trim();
+  const triple = aim ?? /host: (.+)/.exec(run("rustc", ["-vV"], true))[1].trim();
   const end = windows ? ".exe" : "";
   const place = join(target, "beside");
   mkdirSync(place, { recursive: true });
   copyFileSync(
-    join(target, release ? "release" : "debug", `zt-engine${end}`),
+    join(target, aim ?? "", release ? "release" : "debug", `zt-engine${end}`),
     join(place, `zt-engine-${triple}${end}`),
   );
   const config = join(place, "bundle.json");

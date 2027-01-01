@@ -706,6 +706,12 @@
     margin-top: 10px;
     font-size: 16px;
   }
+  .welcome-sum {
+    margin-top: 14px;
+  }
+  .welcome-sum li {
+    padding: 7px 0;
+  }
   .welcome-choices {
     margin-top: 14px;
   }

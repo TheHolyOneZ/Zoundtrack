@@ -1,4 +1,11 @@
-use std::{cell::RefCell, sync::Mutex, time::Duration};
+use std::{
+    cell::RefCell,
+    sync::{
+        Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
+    time::Duration,
+};
 
 use serde::{Deserialize, Serialize};
 use souvlaki::{
@@ -11,15 +18,19 @@ use tauri::{
     tray::{TrayIcon, TrayIconBuilder},
 };
 
+use crate::discord::Discord;
+
 #[derive(Clone, Deserialize)]
 pub struct Now {
-    title: String,
-    artist: String,
-    album: String,
-    cover: Option<String>,
-    seconds: f64,
-    playing: bool,
-    at: f64,
+    pub title: String,
+    pub artist: String,
+    pub album: String,
+    pub cover: Option<String>,
+    pub link: Option<String>,
+    pub seconds: f64,
+    pub playing: bool,
+    pub at: f64,
+    pub speed: f64,
 }
 
 #[derive(Clone, Serialize)]
@@ -38,6 +49,7 @@ enum Wish {
 #[derive(Default)]
 pub struct System {
     tray: Mutex<Option<Tray>>,
+    again: AtomicBool,
 }
 
 struct Tray {
@@ -150,7 +162,14 @@ fn tell(now: Option<&Now>) {
 }
 
 #[tauri::command]
-pub fn system_now(app: AppHandle, system: Shared<'_, System>, now: Option<Now>) {
+pub fn system_now(
+    app: AppHandle,
+    system: Shared<'_, System>,
+    friends: Shared<'_, Discord>,
+    now: Option<Now>,
+    discord: bool,
+) {
+    friends.tell(discord, now.as_ref());
     if let Some(tray) = system.tray.lock().expect("never poisoned").as_ref() {
         let song = now.as_ref().map(|n| format!("{}, {}", n.title, n.artist));
         let _ = tray.song.set_text(song.as_deref().unwrap_or("Nothing plays"));
@@ -176,6 +195,38 @@ pub fn system_show(app: AppHandle) {
 #[tauri::command]
 pub fn system_quit(app: AppHandle) {
     app.exit(0);
+}
+
+#[derive(Serialize)]
+pub struct Light {
+    on: bool,
+    now: bool,
+}
+
+#[tauri::command]
+pub async fn system_light(on: Option<bool>) -> Result<Light, String> {
+    #[cfg(target_os = "linux")]
+    return crate::desktop::light(on).map(|(on, now)| Light { on, now }).map_err(|e| e.to_string());
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = on;
+        Ok(Light { on: false, now: false })
+    }
+}
+
+#[tauri::command]
+pub fn system_again(app: AppHandle) {
+    app.state::<System>().again.store(true, Ordering::Relaxed);
+    app.exit(0);
+}
+
+pub fn leave(app: &AppHandle) {
+    #[cfg(target_os = "linux")]
+    if app.state::<System>().again.load(Ordering::Relaxed) {
+        crate::desktop::start_again();
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = app;
 }
 
 fn tray(app: &AppHandle) -> tauri::Result<Tray> {

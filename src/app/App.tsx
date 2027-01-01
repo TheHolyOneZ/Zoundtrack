@@ -41,6 +41,7 @@ import { watchOverlay } from "@/lib/overlay";
 import { readOwn, useOwn } from "@/lib/own";
 import { readThemes, useTheme, useWorn } from "@/lib/own-themes";
 import { runDemoClock, useCurrent, usePlayer, watchPlaying } from "@/lib/player";
+import { watchRest } from "@/lib/rest";
 import { startSafely } from "@/lib/safe";
 import { startSound } from "@/lib/sound";
 import { installSlime } from "@/lib/stick";
@@ -154,6 +155,7 @@ export function App() {
   useEffect(() => {
     if (useUi.getState().beginSmall && !demoMode) useUi.setState({ mini: true });
   }, []);
+  useEffect(watchRest, []);
   useEffect(joinSystem, []);
   useEffect(watchWords, []);
   useEffect(watchOverlay, []);

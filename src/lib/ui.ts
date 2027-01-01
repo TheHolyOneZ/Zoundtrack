@@ -100,6 +100,7 @@ interface Ui {
   keys: Record<string, string>;
   sounds: { name: string; gains: number[] }[];
   notify: boolean;
+  discord: boolean;
   beginSmall: boolean;
   choosing: Song | null;
   linking: { place: "soundcloud" | "youtube"; text: string } | null;
@@ -114,6 +115,7 @@ interface Ui {
   rows: "roomy" | "dense";
   motion: "lively" | "calm";
   pace: number;
+  restless: boolean;
   light: number;
   set(values: Partial<Omit<Ui, "set">>): void;
 }
@@ -165,6 +167,7 @@ export const useUi = create<Ui>()(
       keys: {},
       sounds: [],
       notify: false,
+      discord: false,
       beginSmall: false,
       opened: null,
       hub: null,
@@ -183,6 +186,7 @@ export const useUi = create<Ui>()(
       rows: flag("rows") === "dense" ? "dense" : "roomy",
       motion: flag("motion") === "calm" ? "calm" : "lively",
       pace: 1,
+      restless: false,
       set,
     }),
     {

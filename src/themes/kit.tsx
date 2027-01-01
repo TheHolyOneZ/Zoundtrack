@@ -5,6 +5,7 @@ import { placeAt, usePlaces } from "@/components/arranged";
 import { PlayPause } from "@/components/PlayPause";
 import { go, useRoute } from "@/lib/nav";
 import { useCurrent, usePlayer } from "@/lib/player";
+import { isResting } from "@/lib/rest";
 import { calm } from "@/lib/stick";
 import { useUi } from "@/lib/ui";
 
@@ -80,7 +81,7 @@ export function useBlink<T extends HTMLElement>() {
   useEffect(() => {
     if (calm()) return;
     const timer = setInterval(() => {
-      if (!document.hidden) box.current?.toggleAttribute("data-off");
+      if (!isResting()) box.current?.toggleAttribute("data-off");
     }, 560);
     return () => clearInterval(timer);
   }, []);

@@ -9,6 +9,16 @@ const picture = (name, width, alt) =>
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 
 const CHANGES = {
+  "0.2.0": `
+Your music can show up on Discord now, and Zoundtrack needs much less power while you do something else.
+
+- **Your music on Discord.** Your profile says *Listening to Zoundtrack*, with the song, its cover and how far it is, wherever it plays from. Songs from Spotify and YouTube get a button that opens them. It is off until you switch it on in **Settings, Discord**, and the first start asks about it. It needs the Discord app on the same computer.
+- **It rests behind other windows.** The record, the lights and the spectrum wait while you work somewhere else, and go on when you come back. In my tests with my own files that took the processor use there from 15 % of one core down to 3 %. If you like to watch it on a second monitor, switch on **Keep moving behind other windows** in **Settings, Look**.
+- **Lists with the playing song cost about a third less.** The three small bars in its row made the whole window redraw at the full speed of the screen.
+- **Less video memory on Linux, if you want it.** **Use less video memory** in **Settings, Look** takes about half, good next to games. Long lists scroll a little less smoothly with it, and it needs a restart of Zoundtrack.
+- **Intel Macs.** There is a version for them now, next to the one for Apple chips. Music plays from YouTube Music, SoundCloud and your own files. Sound from Spotify itself isn't possible there, because Spotify has no player for these Macs.
+- In the smallest window, the button on the last page of the first start stays in view.
+`,
   "0.1.0": `
 <div align="center">
 
@@ -46,6 +56,7 @@ const FILES = `
 | Debian, Ubuntu, Mint | \`Zoundtrack_${version}_amd64.deb\` |
 | Fedora, openSUSE | \`Zoundtrack-${version}-1.x86_64.rpm\` |
 | macOS 13 and later, Apple chips | \`Zoundtrack_${version}_aarch64.dmg\` |
+| macOS 13 and later, Intel | \`Zoundtrack_${version}_x64.dmg\` |
 
 The \`.msi\` is for managed computers.
 

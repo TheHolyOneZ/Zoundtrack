@@ -53,6 +53,12 @@ jobs:
           - name: macos
             runner: macos-15
             bundles: dmg
+            chip: arm64
+          - name: macos-intel
+            runner: macos-15
+            bundles: dmg
+            chip: x86_64
+            target: x86_64-apple-darwin
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -61,6 +67,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.name }}
@@ -72,15 +80,40 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Build
         shell: bash
-        run: pnpm app:build --bundles ${{ matrix.bundles }}
+        run: pnpm app:build --bundles ${{ matrix.bundles }} ${{ matrix.target && format('--target {0}', matrix.target) }}
         env:
           APPIMAGE_EXTRACT_AND_RUN: "1"
       - name: Collect
         shell: bash
         run: |
           mkdir -p out
-          find target/release/bundle -maxdepth 2 -type f -name 'Zoundtrack*' \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*-setup.exe' -o -name '*.msi' -o -name '*.dmg' \) -exec cp {} out/ \;
+          find target -maxdepth 5 -path '*/release/bundle/*' -type f -name 'Zoundtrack*' \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*-setup.exe' -o -name '*.msi' -o -name '*.dmg' \) -exec cp {} out/ \;
           ls -la out
+      - name: Check the Mac app
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          hdiutil attach out/*.dmg -nobrowse -mountpoint "$RUNNER_TEMP/disk"
+          cp -R "$RUNNER_TEMP/disk/Zoundtrack.app" "$RUNNER_TEMP/"
+          hdiutil detach "$RUNNER_TEMP/disk"
+          inside="$RUNNER_TEMP/Zoundtrack.app/Contents/MacOS"
+          for program in zoundtrack zt-engine; do
+            chips=$(lipo -archs "$inside/$program")
+            echo "$program is made for $chips"
+            [ "$chips" = "${{ matrix.chip }}" ]
+          done
+          codesign --verify --deep "$RUNNER_TEMP/Zoundtrack.app"
+          [ "${{ matrix.chip }}" = arm64 ] || sudo softwareupdate --install-rosetta --agree-to-license || true
+          "$inside/zoundtrack" > "$RUNNER_TEMP/said.txt" 2>&1 &
+          app=$!
+          sleep 20
+          if kill -0 "$app" 2>/dev/null; then
+            echo "It starts and stays open"
+            kill "$app"
+          else
+            cat "$RUNNER_TEMP/said.txt"
+            echo "::warning::The ${{ matrix.chip }} app closed by itself within 20 seconds"
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.name }}

@@ -1,6 +1,7 @@
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { demoMode } from "./flags";
 import { position, usePlayer } from "./player";
+import { isResting, onRest } from "./rest";
 import { inApp } from "./window";
 
 export const BARS = 56;
@@ -23,9 +24,13 @@ function invented(at: number): number[] {
 const feeds = new Set<(bars: ArrayLike<number>) => void>();
 let end = () => {};
 
+const silent = new Uint8Array(BARS);
+let settle = 0;
+
 function begin() {
   end();
-  const silent = new Uint8Array(BARS);
+  clearInterval(settle);
+  if (!feeds.size || isResting()) return;
   const tell = (bars: ArrayLike<number>) => {
     for (const feed of feeds) feed(bars);
   };
@@ -34,17 +39,31 @@ function begin() {
       () => tell(usePlayer.getState().playing ? invented(position()) : silent),
       1000 / 30,
     );
-    end = () => clearInterval(timer);
+    end = () => {
+      end = () => {};
+      clearInterval(timer);
+    };
     return;
   }
   const pictures = new Channel<number[]>();
   pictures.onmessage = tell;
   invoke("spectrum_start", { pictures }).catch(() => {});
   end = () => {
+    end = () => {};
     pictures.onmessage = () => {};
-    if (!feeds.size) invoke("spectrum_stop").catch(() => {});
+    if (!feeds.size || isResting()) invoke("spectrum_stop").catch(() => {});
   };
 }
+
+onRest((resting) => {
+  begin();
+  if (!resting || document.hidden) return;
+  let left = 32;
+  settle = window.setInterval(() => {
+    for (const feed of feeds) feed(silent);
+    if (--left === 0) clearInterval(settle);
+  }, 1000 / 30);
+});
 
 type Show = (heights: Float32Array) => void;
 

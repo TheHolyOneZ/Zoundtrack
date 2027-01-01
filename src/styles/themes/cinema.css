@@ -34,6 +34,9 @@
   transform: translate(-50%, -50%);
   animation: cinema-cut 9s cubic-bezier(0.16, 0.6, 0.3, 1) both;
 }
+[data-rest] .cinema-photo img {
+  animation-duration: 0.01s;
+}
 @keyframes cinema-cut {
   0% {
     opacity: 0;

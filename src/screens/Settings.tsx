@@ -39,12 +39,12 @@ import {
 import { css } from "@/lib/palette";
 import { useCurrent } from "@/lib/player";
 import { setup, useSound } from "@/lib/sound";
-import { autostart, stay, useSystem } from "@/lib/system";
+import { autostart, type Light, light, startAgain, stay, useSystem } from "@/lib/system";
 import { BASES, grounds, hasPicture, type OwnTheme } from "@/lib/theme";
 import { toast, useUi } from "@/lib/ui";
 import { done } from "@/lib/undo";
 import { wear } from "@/lib/wear";
-import { inApp } from "@/lib/window";
+import { inApp, system } from "@/lib/window";
 import logo from "@/logo.png";
 import { THEMES, themeOf } from "@/themes";
 import { Level } from "./Folders";
@@ -52,7 +52,7 @@ import { NOTICE } from "./notice";
 import { Page } from "./parts";
 import { Sources } from "./Sources";
 
-function Row({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
+function Row({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
   if (!useFits(title, sub)) return null;
   return (
     <div className="set">
@@ -345,6 +345,34 @@ function Autostart() {
         </Row>
       )}
     </>
+  );
+}
+
+function VideoMemory() {
+  const [is, setIs] = useState<Light | null>(null);
+  useEffect(() => {
+    light().then(setIs);
+  }, []);
+  if (!is || system !== "Linux") return null;
+  const waits = is.on !== is.now;
+  return (
+    <Row
+      title="Use less video memory"
+      sub={
+        waits
+          ? "Changes when Zoundtrack starts again. The music stops then"
+          : "Good next to games or with a small graphics card. Long lists scroll a little less smoothly"
+      }
+    >
+      <span className="set-two">
+        {waits && <Button onClick={startAgain}>Restart now</Button>}
+        <Toggle
+          label="Use less video memory"
+          on={is.on}
+          onChange={(on) => light(on).then((now) => now && setIs(now))}
+        />
+      </span>
+    </Row>
   );
 }
 
@@ -742,6 +770,18 @@ export function Settings() {
             </Row>
             {ui.motion === "lively" && (
               <Row
+                title="Keep moving behind other windows"
+                sub="Off saves power: everything waits while you work somewhere else"
+              >
+                <Toggle
+                  label="Keep moving behind other windows"
+                  on={ui.restless}
+                  onChange={(restless) => ui.set({ restless })}
+                />
+              </Row>
+            )}
+            {ui.motion === "lively" && (
+              <Row
                 title="Slime"
                 sub="Thick slime flows slowly, thin slime follows the mouse quickly"
               >
@@ -788,6 +828,7 @@ export function Settings() {
                 </Row>
               </>
             )}
+            <VideoMemory />
           </Part>
 
           <Part name="Accounts" also="login log out connect">
@@ -870,6 +911,25 @@ export function Settings() {
             </Row>
           </Part>
 
+          <Part name="Discord" also="status presence friends listening activity">
+            <Row
+              title="Show what you listen to"
+              sub="Friends see the song, its cover and how far it is, while Discord is open here"
+            >
+              <Toggle
+                label="Show what you listen to"
+                on={ui.discord}
+                onChange={(discord) => ui.set({ discord })}
+              />
+            </Row>
+            {ui.discord && (
+              <Row
+                title="Spotify shows up there too?"
+                sub="That comes from your Spotify account. Switch its status off in Discord, under Connections"
+              />
+            )}
+          </Part>
+
           {canOverlay && <OverlayRows name="Overlay for games" also="ingame hotkey fullscreen" />}
 
           <Part name="Bring in and give away" also="import export share">
@@ -914,7 +974,7 @@ export function Settings() {
               <div className="about-box">
                 <img src={logo} alt="" width={76} height={76} />
                 <div>
-                  <b>Zoundtrack 0.1.0</b>
+                  <b>Zoundtrack 0.2.0</b>
                   {NOTICE.map((text) => (
                     <p key={text}>{text}</p>
                   ))}
